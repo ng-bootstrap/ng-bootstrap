@@ -89,6 +89,10 @@ export class NgbModalWindow implements OnInit, OnDestroy {
 
 	@ViewChild('dialog', { static: true }) private _dialogEl: ElementRef<HTMLElement>;
 
+	get dialogElement(): HTMLElement {
+		return this._dialogEl.nativeElement;
+	}
+
 	@Input() animation: boolean;
 	@Input() ariaLabelledBy: string;
 	@Input() ariaDescribedBy: string;
