@@ -229,6 +229,40 @@ describe('ngb-modal', () => {
 				expect(hiddenSpy).toHaveBeenCalledWith(undefined);
 			});
 
+			it('should expose modal window and dialog elements on the modal ref', async () => {
+				const modalRef = fixture.componentInstance.open('foo');
+				fixture.detectChanges();
+
+				const windowEl = document.querySelector('ngb-modal-window') as HTMLElement;
+				expect(modalRef.modalWindowElement).toBe(windowEl);
+				expect(modalRef.modalDialogElement).toBe(windowEl.querySelector('.modal-dialog'));
+
+				modalRef.close('bar');
+				fixture.detectChanges();
+				await fixture.whenStable();
+				expect(modalRef.modalWindowElement).toBeUndefined();
+				expect(modalRef.modalDialogElement).toBeUndefined();
+			});
+
+			it('should expose distinct elements for stacked modals', async () => {
+				const modal1Ref = fixture.componentInstance.open('foo');
+				const modal2Ref = fixture.componentInstance.open('bar');
+				fixture.detectChanges();
+
+				expect(modal1Ref.modalDialogElement).not.toBe(modal2Ref.modalDialogElement);
+				expect(modal1Ref.modalWindowElement).not.toBe(modal2Ref.modalWindowElement);
+
+				modal2Ref.update({ fullscreen: true });
+				fixture.detectChanges();
+				expect(modal2Ref.modalDialogElement).toHaveCssClass('modal-fullscreen');
+				expect(modal1Ref.modalDialogElement).not.toHaveCssClass('modal-fullscreen');
+
+				modal2Ref.close();
+				modal1Ref.close();
+				fixture.detectChanges();
+				await fixture.whenStable();
+			});
+
 			it('should add / remove "modal-open" class to body when modal is open', async () => {
 				const modalRef = fixture.componentInstance.open('bar');
 				fixture.detectChanges();

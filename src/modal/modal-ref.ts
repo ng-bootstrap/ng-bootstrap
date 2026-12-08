@@ -71,6 +71,29 @@ export class NgbModalRef {
 	}
 
 	/**
+	 * The `<ngb-modal-window>` element of this modal (the one with the `.modal` class).
+	 *
+	 * Will return `undefined` once the modal is closed and removed from the DOM (after `hidden` is emitted).
+	 *
+	 * @since 21.1.0
+	 */
+	get modalWindowElement(): HTMLElement | undefined {
+		return this._windowCmptRef?.location.nativeElement;
+	}
+
+	/**
+	 * The `.modal-dialog` element of this modal.
+	 *
+	 * Useful, for example, to implement a draggable modal without relying on global DOM queries.
+	 * Will return `undefined` once the modal is closed and removed from the DOM (after `hidden` is emitted).
+	 *
+	 * @since 21.1.0
+	 */
+	get modalDialogElement(): HTMLElement | undefined {
+		return this._windowCmptRef?.instance.dialogElement;
+	}
+
+	/**
 	 * The promise that is resolved when the modal is closed and rejected when the modal is dismissed.
 	 */
 	result: Promise<any>;

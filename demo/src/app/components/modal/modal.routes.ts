@@ -7,6 +7,7 @@ import { NgbdModalConfig } from './demos/config/modal-config';
 import { NgbdModalFocus } from './demos/focus/modal-focus';
 import { NgbdModalOptions } from './demos/options/modal-options';
 import { NgbdModalUpdatableOptions } from './demos/updatable/modal-updatable-options';
+import { NgbdModalDraggable } from './demos/draggable/modal-draggable';
 import { NgbdModalStacked } from './demos/stacked/modal-stacked';
 import { Routes } from '@angular/router';
 import { COMPONENT_DATA, ComponentData } from '../../tokens';
@@ -57,6 +58,13 @@ const DATA: ComponentData = {
 			type: NgbdModalStacked,
 			code: 'modal/demos/stacked/modal-stacked.ts',
 			markup: 'modal/demos/stacked/modal-stacked.html',
+		},
+		{
+			fragment: 'draggable',
+			title: 'Draggable modal',
+			type: NgbdModalDraggable,
+			code: 'modal/demos/draggable/modal-draggable.ts',
+			markup: 'modal/demos/draggable/modal-draggable.html',
 		},
 		{
 			fragment: 'config',

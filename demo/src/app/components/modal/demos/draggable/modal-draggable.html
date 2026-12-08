@@ -1,0 +1,8 @@
+<p>
+	<code>NgbModalRef.modalDialogElement</code> and <code>NgbModalRef.modalWindowElement</code> give you access to the DOM
+	elements of a specific modal. This is handy for things like making a modal draggable, without relying on global
+	queries that would break with stacked modals. In this demo the modal is kept inside the viewport, but the bounds are
+	entirely up to your application.
+</p>
+
+<button class="btn btn-lg btn-outline-primary" (click)="open()">Launch draggable modal</button>
