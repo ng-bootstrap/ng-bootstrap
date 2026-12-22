@@ -5,12 +5,19 @@ import { Component, ViewChild } from '@angular/core';
 
 import { NgbTypeaheadWindow } from './typeahead-window';
 import { expectResults, getWindowLinks } from '../test/typeahead/common';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, expectTypeOf, it } from 'vitest';
+import type { ResultTemplateContext as RootResultTemplateContext } from '@ng-bootstrap/ng-bootstrap';
+import type { ResultTemplateContext } from '@ng-bootstrap/ng-bootstrap/typeahead';
 
 const createTestComponent = (html: string) =>
 	createGenericTestComponent(html, TestComponent) as ComponentFixture<TestComponent>;
 
 describe('ngb-typeahead-window', () => {
+	it('should expose the result template context from both public entry points', () => {
+		expectTypeOf<ResultTemplateContext>().toEqualTypeOf<RootResultTemplateContext>();
+		expectTypeOf<ResultTemplateContext>().toHaveProperty('term').toEqualTypeOf<string>();
+	});
+
 	describe('display', () => {
 		it('should display results with the first row active', () => {
 			const fixture = createTestComponent(
