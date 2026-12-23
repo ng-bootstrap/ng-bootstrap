@@ -1,6 +1,7 @@
 import {
 	Component,
 	EventEmitter,
+	inject,
 	Input,
 	OnInit,
 	Output,
@@ -11,6 +12,7 @@ import {
 
 import { toString } from '@ng-bootstrap/ng-bootstrap/utils';
 import { NgbHighlight } from './highlight';
+import { NgbTypeaheadConfig } from './typeahead-config';
 import { NgTemplateOutlet } from '@angular/common';
 
 /**
@@ -42,6 +44,7 @@ export interface ResultTemplateContext {
 		'(mousedown)': '$event.preventDefault()',
 		'[class]': '"dropdown-menu show" + (popupClass ? " " + popupClass : "")',
 		role: 'listbox',
+		'[attr.aria-label]': 'popupAriaLabel',
 		'[id]': 'id',
 	},
 	changeDetection: ChangeDetectionStrategy.Eager,
@@ -54,6 +57,8 @@ export interface ResultTemplateContext {
 				type="button"
 				class="dropdown-item"
 				role="option"
+				tabindex="-1"
+				[attr.aria-selected]="$index === activeIdx"
 				[id]="id + '-' + $index"
 				[class.active]="$index === activeIdx"
 				(mouseenter)="markActive($index)"
@@ -68,6 +73,7 @@ export interface ResultTemplateContext {
 	`,
 })
 export class NgbTypeaheadWindow implements OnInit {
+	protected readonly popupAriaLabel = inject(NgbTypeaheadConfig).popupAriaLabel;
 	activeIdx = 0;
 
 	/**
