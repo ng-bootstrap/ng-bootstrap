@@ -336,6 +336,7 @@ describe('ngb-typeahead', () => {
 			changeInput(compiled, 'o');
 			fixture.detectChanges();
 			expectWindowResults(compiled, ['one', 'one more']);
+			expect(compiled.querySelectorAll('[role="option"][aria-selected="false"]').length).toBe(2);
 		});
 
 		it('should reset active index when result changes', () => {
@@ -816,6 +817,14 @@ describe('ngb-typeahead', () => {
 	});
 
 	describe('accessibility', () => {
+		it('should use the configured accessible name for the listbox', () => {
+			const fixture = createTestComponent('<input type="text" [ngbTypeahead]="find" />');
+			TestBed.inject(NgbTypeaheadConfig).popupAriaLabel = 'Sugerencias';
+			changeInput(fixture.nativeElement, 'o');
+			fixture.detectChanges();
+			expect(fixture.nativeElement.querySelector('[role="listbox"]').getAttribute('aria-label')).toBe('Sugerencias');
+		});
+
 		it('should have correct role, aria-autocomplete, aria-expanded set by default', () => {
 			const fixture = createTestComponent('<input type="text" [ngbTypeahead]="findObjects" />');
 			const input = getNativeInput(fixture.nativeElement);
@@ -851,11 +860,20 @@ describe('ngb-typeahead', () => {
 			expect(input.getAttribute('aria-expanded')).toBe('true');
 			expect(input.getAttribute('aria-controls')).toMatch(/ngb-typeahead-[0-9]+/);
 			expect(input.getAttribute('aria-activedescendant')).toMatch(/ngb-typeahead-[0-9]+-0/);
+			const listbox = compiled.querySelector('[role="listbox"]');
+			expect(listbox.getAttribute('aria-label')).toBe('Suggestions');
+			const options = listbox.querySelectorAll('[role="option"]');
+			expect(options[0].tabIndex).toBe(-1);
+			expect(options[1].tabIndex).toBe(-1);
+			expect(options[0].getAttribute('aria-selected')).toBe('true');
+			expect(options[1].getAttribute('aria-selected')).toBe('false');
 
 			let event = createKeyDownEvent('ArrowDown');
 			getDebugInput(fixture.debugElement).triggerEventHandler('keydown', event);
 			fixture.detectChanges();
 			expect(input.getAttribute('aria-activedescendant')).toMatch(/ngb-typeahead-[0-9]+-1/);
+			expect(options[0].getAttribute('aria-selected')).toBe('false');
+			expect(options[1].getAttribute('aria-selected')).toBe('true');
 
 			event = createKeyDownEvent('Enter');
 			getDebugInput(fixture.debugElement).triggerEventHandler('keydown', event);

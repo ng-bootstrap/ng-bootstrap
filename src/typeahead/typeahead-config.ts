@@ -13,6 +13,8 @@ export class NgbTypeaheadConfig {
 	container;
 	editable = true;
 	focusFirst = true;
+	/** Accessible name for the list of suggestions. */
+	popupAriaLabel = 'Suggestions';
 	selectOnExact = false;
 	showHint = false;
 	placement: PlacementArray = ['bottom-start', 'bottom-end', 'top-start', 'top-end'];
